@@ -49,7 +49,7 @@ def sentiment_llm_score(text: str) -> dict:
         client = _get_client()
         response = client.chat.completions.create(
             model="gpt-5.6-luna",
-            max_tokens=150,
+            max_completion_tokens=150,
             messages=[{"role": "user", "content": SENTIMENT_PROMPT.format(content=text[:800])}],
         )
         raw_text = response.choices[0].message.content.strip()
