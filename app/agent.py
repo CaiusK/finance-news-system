@@ -70,6 +70,7 @@ def run(question: str) -> dict:
         "company": company,
         "sentiment": sentiment,
         "answer": result["answer"],
+        "sources": result.get("sources", []),
     }
 
 
