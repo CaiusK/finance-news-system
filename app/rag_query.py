@@ -77,25 +77,42 @@ def generate_answer(question: str, context: str) -> str:
     return response.choices[0].message.content
 
 
+def get_answer(question: str, company: str = None) -> dict:
+    """核心RAG逻辑：检索+生成，返回结构化结果，供CLI和Agent复用"""
+    results = retrieve(question, company=company)
+    context = build_context(results)
+    answer = generate_answer(question, context)
+
+    documents = results.get("documents", [[]])[0]
+    metadatas = results.get("metadatas", [[]])[0]
+    sources = [
+        {"title": meta.get("title"), "source": meta.get("source"), "url": meta.get("url")}
+        for meta in metadatas
+    ]
+
+    return {
+        "answer": answer,
+        "sources": sources,
+        "context": context,
+        "retrieved_count": len(documents),
+    }
+
+
 def ask(question: str, company: str = None) -> None:
     print(f"问题: {question}")
     if company:
         print(f"公司过滤: {company}")
     print("\n检索中...")
 
-    results = retrieve(question, company=company)
-    context = build_context(results)
+    result = get_answer(question, company=company)
 
-    print(f"\n检索到 {len(results.get('documents', [[]])[0])} 条相关新闻:")
-    print(context)
-
-    print("\n生成回答中...")
-    answer = generate_answer(question, context)
+    print(f"\n检索到 {result['retrieved_count']} 条相关新闻:")
+    print(result["context"])
 
     print(f"\n{'=' * 60}")
     print("回答:")
     print(f"{'=' * 60}")
-    print(answer)
+    print(result["answer"])
 
 
 def main():
