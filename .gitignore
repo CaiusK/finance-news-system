@@ -9,6 +9,8 @@ __pycache__/
 # 数据文件：验证/采集阶段产生的数据不入库，避免仓库越滚越大
 data/raw/*
 data/processed/*
+data/*.db
+data/*.db-*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 

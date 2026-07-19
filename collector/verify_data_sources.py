@@ -14,6 +14,12 @@ Phase 0 - 数据源验证脚本
 本脚本刻意不做定时调度、不做去重入库——那些是Phase 1的事。
 """
 
+# 数据源选型决策记录：
+# stock_news_main_cx（财新网）已在Phase 0验证阶段排除。原因：
+# 1) summary字段仅为一句话导语，信息量不足以支撑NLP处理
+# 2) 财新网正文内容在付费墙之后，二次抓取全文涉及绕过付费墙的版权风险
+# 评估后主动放弃该数据源，仅保留 stock_news_em 作为正式数据源。
+
 import json
 import sys
 import traceback
@@ -35,11 +41,6 @@ CANDIDATES = [
         "stock_news_em",
         lambda: ak.stock_news_em(symbol="300750"),  # 以宁德时代为例，验证个股新闻粒度
         "东方财富-个股新闻，验证「某公司最近有什么新闻」这类查询的数据基础",
-    ),
-    (
-        "stock_news_main_cx",
-        lambda: ak.stock_news_main_cx(),
-        "财新网-财经新闻精选，验证「7x24快讯类」通用财经新闻流",
     ),
 ]
 
