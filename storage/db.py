@@ -26,6 +26,18 @@ CREATE TABLE IF NOT EXISTS raw_news (
     content_type TEXT DEFAULT 'unknown'
 );
 
+CREATE TABLE IF NOT EXISTS news_analysis (
+    news_id INTEGER PRIMARY KEY REFERENCES raw_news(id),
+    content_type TEXT NOT NULL,
+    cleaned_content TEXT,
+    companies TEXT,
+    sentiment_rule_label TEXT,
+    sentiment_rule_score REAL,
+    sentiment_llm_label TEXT,
+    sentiment_llm_reason TEXT,
+    processed_at TEXT NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_raw_news_symbol ON raw_news(symbol);
 CREATE INDEX IF NOT EXISTS idx_raw_news_publish_time ON raw_news(publish_time);
 """

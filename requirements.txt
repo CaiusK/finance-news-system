@@ -1,2 +1,5 @@
 akshare>=1.18.0
 pandas>=2.0.0
+jieba>=0.42.1
+openai>=1.50.0
+python-dotenv>=1.0.0
