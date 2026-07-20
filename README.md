@@ -21,31 +21,21 @@
 ## 技术选型与企业级对应
 
 | 层级 | 本项目方案 | 企业级对应 | 核心区别 |
-
 |---|---|---|---|
-
 | 采集 | AKShare API + 定时脚本 | Scrapy集群 / Kafka削峰 / Airflow编排 | 规模化调度与容错能力 |
-
 | 存储-原始层 | 本地文件 | HDFS数据湖 | 分布式容错、海量吞吐 |
-
 | 存储-结构化层 | SQLite | MySQL / HBase | 并发写入能力（本项目实测遇到过SQLite并发锁定问题） |
-
 | 处理-清洗分词 | jieba + 正则 | Spark分布式ETL | 数据规模到TB级才需要真正分布式 |
-
 | 处理-情感分析 | 规则词典法 + LLM API | 私有化部署模型集群批量推理 | 见 docs/phase2_sentiment_analysis.md 的方法论对比 |
-
 | 应用-向量化 | bge-small-zh（本地推理） | 企业级embedding服务集群 | 推理吞吐量级不同 |
-
 | 应用-向量库 | Chroma（本地持久化） | Milvus / Pinecone集群 | 分布式检索能力、多租户支持 |
-
 | 应用-生成 | OpenAI API (gpt-5.6-luna) | 同款API或私有化部署 | 部署形态不同，逻辑一致 |
-
 | API接口 | FastAPI | 同款，生产环境加网关/鉴权/限流 | 见架构演进路径 |
-
 | 前端展示 | Streamlit | Vue/React + 独立后端服务 | 快速demo vs 生产级前端 |
 
 ## 项目结构
 
+```
 finance-news-system/
 ├── collector/ # 采集层：数据源验证、正式采集脚本
 ├── storage/ # 存储层：SQLite表结构与连接管理
@@ -54,6 +44,7 @@ finance-news-system/
 ├── docs/ # 各阶段的分析发现与产品文档
 ├── data/ # 运行时数据（不进版本控制）
 └── requirements.txt
+```
 
 ## 快速开始
 
