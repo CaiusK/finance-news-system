@@ -43,6 +43,7 @@ class AskResponse(BaseModel):
     sentiment: Optional[str] = None
     answer: str
     sources: list[Source] = []
+    timing: dict = {}
 
 
 @app.get("/health")

@@ -53,7 +53,12 @@ def classify(question: str) -> dict:
 
 
 def run(question: str) -> dict:
+    import time
+    t_start = time.perf_counter()
+
     classification = classify(question)
+    t_classify = time.perf_counter()
+
     route = classification.get("route")
     company = classification.get("company")
     sentiment = classification.get("sentiment")
@@ -63,6 +68,14 @@ def run(question: str) -> dict:
     else:
         result = rag_get_answer(question, company=company)
 
+    t_end = time.perf_counter()
+
+    timing = {"classify_ms": round((t_classify - t_start) * 1000, 1)}
+    timing.update(result.get("timing", {}))
+    timing["total_ms"] = round((t_end - t_start) * 1000, 1)
+
+    print(f"[计时] {question} -> {timing}")
+
     return {
         "question": question,
         "route": route,
@@ -71,6 +84,7 @@ def run(question: str) -> dict:
         "sentiment": sentiment,
         "answer": result["answer"],
         "sources": result.get("sources", []),
+        "timing": timing,
     }
 
 

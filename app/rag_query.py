@@ -103,9 +103,13 @@ def generate_answer(question: str, context: str) -> dict:
 
 def get_answer(question: str, company: str = None) -> dict:
     """核心RAG逻辑：检索+生成，返回结构化结果，供CLI和Agent复用"""
+    import time
+    t0 = time.perf_counter()
     results = retrieve(question, company=company)
+    t1 = time.perf_counter()
     context = build_context(results)
     gen_result = generate_answer(question, context)
+    t2 = time.perf_counter()
 
     documents = results.get("documents", [[]])[0]
     metadatas = results.get("metadatas", [[]])[0]
@@ -127,6 +131,10 @@ def get_answer(question: str, company: str = None) -> dict:
         "sources": sources,
         "context": context,
         "retrieved_count": len(documents),
+        "timing": {
+            "retrieve_ms": round((t1 - t0) * 1000, 1),
+            "generate_ms": round((t2 - t1) * 1000, 1),
+        },
     }
 
 

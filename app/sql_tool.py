@@ -63,8 +63,11 @@ def list_news(company: str = None, sentiment: str = None, limit: int = 10) -> li
 
 def sql_answer(company: str = None, sentiment: str = None) -> dict:
     """组装SQL工具的最终回答：统计数字 + 具体新闻列表"""
+    import time
+    t0 = time.perf_counter()
     count = count_news(company=company, sentiment=sentiment)
     rows = list_news(company=company, sentiment=sentiment, limit=5)
+    t1 = time.perf_counter()
 
     condition_desc = "、".join(filter(None, [company, sentiment and f"{sentiment}情感"])) or "全部"
 
@@ -78,4 +81,5 @@ def sql_answer(company: str = None, sentiment: str = None) -> dict:
         "answer": "\n".join(lines),
         "count": count,
         "rows": rows,
+        "timing": {"query_ms": round((t1 - t0) * 1000, 1)},
     }

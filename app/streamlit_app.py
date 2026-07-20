@@ -29,6 +29,15 @@ if st.button("提问", type="primary") and question:
             st.error(f"请求失败: {e}")
             st.stop()
 
+    timing = result.get("timing", {})
+    total_ms = timing.get("total_ms")
+    if total_ms is not None:
+        st.caption(f"⏱️ 本次用时 {total_ms / 1000:.2f} 秒")
+        with st.expander("查看分阶段耗时"):
+            for stage, ms in timing.items():
+                if stage != "total_ms":
+                    st.text(f"{stage}: {ms} ms")
+
     route_label = "🔢 精确统计（SQL）" if result["route"] == "sql" else "🔍 语义检索（RAG）"
     st.markdown(f"**路由方式**: {route_label}")
     if result.get("reasoning"):
